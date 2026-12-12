@@ -143,8 +143,11 @@ async def async_setup_platform(
         entities: list[WattBoxEntity] = []
         wattbox: BaseWattBox = hass.data[DOMAIN_DATA][name]
 
-        name_regexp = validate_regex(config, CONF_NAME_REGEXP)
-        skip_regexp = validate_regex(config, CONF_SKIP_REGEXP)
+        # The per-host YAML options arrive in discovery_info: a discovered
+        # platform is always set up with config={} (core entity_component),
+        # so reading them from `config` silently disabled both regexps.
+        name_regexp = validate_regex(discovery_info, CONF_NAME_REGEXP)
+        skip_regexp = validate_regex(discovery_info, CONF_SKIP_REGEXP)
 
         skipped_an_outlet = False
         for i, outlet in wattbox.outlets.items():

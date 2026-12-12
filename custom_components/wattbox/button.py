@@ -66,8 +66,10 @@ async def async_setup_platform(
     entities: list[WattBoxEntity] = []
     wattbox: BaseWattBox = hass.data[DOMAIN_DATA][name]
 
-    name_regexp = validate_regex(config, CONF_NAME_REGEXP)
-    skip_regexp = validate_regex(config, CONF_SKIP_REGEXP)
+    # Per-host YAML options come in discovery_info; config is always {} for a
+    # discovered platform (see switch.py).
+    name_regexp = validate_regex(discovery_info, CONF_NAME_REGEXP)
+    skip_regexp = validate_regex(discovery_info, CONF_SKIP_REGEXP)
 
     for i, outlet in wattbox.outlets.items():
         outlet_name = outlet.name or ""
